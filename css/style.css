@@ -1,0 +1,253 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #13161f;
+  color: #f1f5f9;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+#app {
+  text-align: center;
+}
+
+#tela-jogo {
+  width: 602px;
+  margin: 0 auto;
+}
+
+h1 {
+  color: #5eead4;
+  margin-bottom: 16px;
+  font-size: 1.8rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 8px 0 14px;
+  color: #e2e8f0;
+}
+
+h3 {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+
+.sub {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.painel {
+  background: #1e2330;
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid #2e364a;
+  max-width: 600px;
+}
+
+button {
+  margin-top: 8px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #7dd3fc;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  background: #334155;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+}
+
+.btn-secundario:hover {
+  background: #475569;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.hud {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  background: #1e2330;
+  padding: 10px 16px;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid #2e364a;
+  border-bottom: none;
+  font-size: 0.9rem;
+}
+
+canvas {
+  display: block;
+  border: 1px solid #2e364a;
+  border-radius: 0 0 8px 8px;
+}
+
+/* ----- Escolha de personagem ----- */
+.selecao {
+  display: grid;
+  grid-template-columns: repeat(4, 124px);
+  gap: 12px;
+  justify-content: center;
+}
+
+.card-personagem {
+  margin: 0;
+  padding: 10px 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: #262d3d;
+  color: #f1f5f9;
+  border: 2px solid #2e364a;
+  border-radius: 12px;
+  font-weight: 400;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.card-personagem:hover {
+  background: #2d3547;
+}
+
+.card-personagem.ativo {
+  border-color: #5eead4;
+  background: #1f3a40;
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.2);
+}
+
+.card-personagem canvas {
+  width: 96px;
+  height: 96px;
+  border: none;
+  border-radius: 0;
+}
+
+.card-personagem .nome {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.card-personagem .papel {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.nome-escolhido {
+  margin-top: 12px;
+  color: #5eead4;
+  font-weight: 600;
+}
+
+/* ----- Modos de jogo ----- */
+.modos-jogo {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #2e364a;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 14px;
+  text-align: center;
+}
+
+.bloco-modo {
+  background: #161b26;
+  border: 1px solid #2e364a;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.box-sala {
+  margin-top: 10px;
+  padding: 10px;
+  background: #1e293b;
+  border: 1px dashed #5eead4;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.linha-codigo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.linha-codigo strong {
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  color: #5eead4;
+}
+
+.linha-codigo button {
+  margin-top: 0;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.entrar-sala {
+  margin-top: 12px;
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.entrar-sala input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #f1f5f9;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.entrar-sala button {
+  margin-top: 0;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.status-conexao {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #facc15;
+  min-height: 1.1em;
+}

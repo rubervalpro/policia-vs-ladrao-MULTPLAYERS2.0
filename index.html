@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polícia vs. Ladrão</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="app">
+    <h1>Polícia vs. Ladrão</h1>
+
+    <section id="lobby" class="painel">
+      <h2>Escolha seu personagem</h2>
+      <div id="selecao-personagens" class="selecao"></div>
+      <p id="nome-escolhido" class="nome-escolhido"></p>
+
+      <div class="modos-jogo">
+        <div class="bloco-modo">
+          <h3>Jogar Sozinho</h3>
+          <button id="btn-vs-bot">1 vs. Computador</button>
+        </div>
+
+        <div class="bloco-modo">
+          <h3>Jogar Online (Amigo)</h3>
+          <button id="btn-criar-sala-online">Criar Sala e Gerar Código</button>
+
+          <div id="box-codigo-gerado" class="box-sala oculto">
+            <p class="sub">Envie este código para seu amigo:</p>
+            <div class="linha-codigo">
+              <strong id="codigo-sala-texto">...</strong>
+              <button type="button" id="btn-copiar-codigo" class="btn-secundario">Copiar</button>
+            </div>
+            <p id="status-host" class="status-conexao">Aguardando seu amigo entrar...</p>
+          </div>
+
+          <div class="entrar-sala">
+            <input
+              type="text"
+              id="input-codigo-sala"
+              placeholder="Cole o código do amigo (ex: PL-4821)"
+              maxlength="12"
+            />
+            <button type="button" id="btn-entrar-sala" class="btn-secundario">Entrar na Sala</button>
+          </div>
+          <p id="status-cliente" class="status-conexao"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tela-jogo" class="oculto">
+      <div class="hud">
+        <span id="info-jogador">Você</span>
+        <span id="info-placar">Partida 1v1</span>
+      </div>
+      <canvas id="game-canvas"></canvas>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
